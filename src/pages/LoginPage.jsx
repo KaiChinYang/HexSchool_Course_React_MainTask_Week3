@@ -5,7 +5,7 @@ export default function LoginPage({
 }) {
   return (
     <div className="container login">
-      <h1>WeeK2</h1>
+      <h1>WeeK3</h1>
       <h1 className="text-danger h3 mb-3">請先登入</h1>
 
       <form className="form-floating" onSubmit={handleLogin}>

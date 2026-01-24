@@ -7,7 +7,7 @@ export default function ProductDetail({
   if (!product) {
     return <div className="col-md-6 text-secondary">請選擇一個商品查看</div>;
   }
-  if(products.length === 0){
+  if (products.length === 0) {
     return <div className="col-md-6 text-secondary">無任何產品資料</div>;
   }
   //allImages:合併Url

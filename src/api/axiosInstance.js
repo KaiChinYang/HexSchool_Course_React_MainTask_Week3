@@ -1,6 +1,5 @@
 import axios from "axios";
 
-
 const API_PATH = import.meta.env.VITE_API_PATH;
 
 const api = axios.create({
@@ -21,10 +20,9 @@ api.interceptors.request.use(
     if (token) {
       config.headers.Authorization = token;
     }
-
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 // =====================
@@ -35,9 +33,19 @@ api.login = (payload) => api.post("/admin/signin", payload);
 //驗證登入API
 api.checkLogin = () => api.post("/api/user/check");
 //取得產品API
-api.getProducts = () => {
-  return api.get(`/api/${API_PATH}/admin/products`);
-
-}
+api.getProducts = () => api.get(`/api/${API_PATH}/admin/products`);
+//新增or更新產品API
+api.updateProduct = (type, id, data) =>
+  api[type === "create" ? "post" : "put"](
+    `/api/${API_PATH}/admin/product${type === "edit" ? `/${id}` : ""}`,
+    data,
+  );
+//新增產品API
+api.addProduct = (data) => api.post(`/api/${API_PATH}/admin/product`, data);
+//更新產品API
+api.editProduct = (id, data) =>
+  api.put(`/api/${API_PATH}/admin/product/${id}`, data);
+//刪除產品API
+api.deleteProduct = (id) => api.delete(`/api/${API_PATH}/admin/product/${id}`);
 
 export default api;
